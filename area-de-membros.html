@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Área de Membros | Protocolo Limpeza Segura</title>
+    <meta
+      name="description"
+      content="Área de membros mobile-first white-label para cursos, receitas e materiais complementares."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/member-area.css" />
+  </head>
+  <body>
+    <div class="login-shell" id="loginScreen">
+      <div class="login-card">
+        <div class="brand-mark" aria-hidden="true">🧼</div>
+        <span class="eyebrow">White-label mobile-first</span>
+        <h1>Bem-vinda à sua área de membros.</h1>
+        <p>
+          Entre para assistir às aulas, acessar receitas, PDFs e acompanhar o
+          conteúdo liberado do programa.
+        </p>
+
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>E-mail</span>
+            <input
+              type="email"
+              name="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="voce@exemplo.com"
+              required
+            />
+          </label>
+          <label>
+            <span>Senha</span>
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Digite sua senha"
+              minlength="6"
+              required
+            />
+          </label>
+          <button type="submit" class="primary-button">Entrar agora</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="app-shell hidden" id="appShell">
+      <header class="topbar">
+        <div class="topbar__inner page-width">
+          <div class="brand-inline">
+            <span class="brand-inline__emoji" aria-hidden="true">🧼</span>
+            <div>
+              <strong>Protocolo Segura</strong>
+              <small>Área de membros</small>
+            </div>
+          </div>
+          <button class="icon-button" id="notificationButton" aria-label="Notificações">
+            🔔
+          </button>
+        </div>
+      </header>
+
+      <main class="page-width page-content">
+        <section class="screen active" id="screen-home" aria-labelledby="homeTitle">
+          <div class="promo-banner">
+            <div>
+              <span class="eyebrow eyebrow--light">Oferta relâmpago</span>
+              <h2 id="homeTitle">Upgrade VIP com desconto especial de R$ 47.</h2>
+              <p>
+                Destrave mentorias, aulas extras e checklists premium com acesso
+                imediato.
+              </p>
+            </div>
+            <a
+              class="promo-banner__cta"
+              href="https://pay.kiwify.com.br/dcDeGI6"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Quero aproveitar
+            </a>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <span class="section-title">Continue assistindo</span>
+            </div>
+            <div class="carousel" id="featuredCarousel"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <span class="section-title">Módulos liberados</span>
+            </div>
+            <div class="carousel" id="releasedCarousel"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <span class="section-title">Próximos desbloqueios</span>
+            </div>
+            <div class="carousel carousel--compact" id="lockedCarousel"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <span class="section-title">Receitas & PDFs</span>
+            </div>
+            <div class="resource-list" id="resourceList"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="screen-course" aria-labelledby="courseTitle">
+          <div class="panel-card">
+            <span class="eyebrow">Curso em destaque</span>
+            <h2 id="courseTitle">Aula guiada + materiais complementares</h2>
+            <div class="video-frame">
+              <iframe
+                id="courseVideo"
+                src="https://www.youtube.com/embed/5MgBikgcWnY?rel=0"
+                title="Vídeo do curso"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="section-heading section-heading--tight">
+              <span class="section-title">Aulas disponíveis</span>
+            </div>
+            <div class="lesson-list" id="lessonList"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="section-heading section-heading--tight">
+              <span class="section-title">Materiais complementares</span>
+            </div>
+            <div class="resource-list" id="attachmentList"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-faq" aria-labelledby="faqTitle">
+          <div class="panel-card">
+            <span class="eyebrow">Suporte</span>
+            <h2 id="faqTitle">Dúvidas frequentes</h2>
+            <div class="accordion" id="faqAccordion"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-account" aria-labelledby="accountTitle">
+          <div class="panel-card account-card">
+            <span class="eyebrow">Minha conta</span>
+            <h2 id="accountTitle">Dados do acesso</h2>
+            <dl class="account-details">
+              <div>
+                <dt>Nome</dt>
+                <dd id="accountName">Cliente White-Label</dd>
+              </div>
+              <div>
+                <dt>E-mail</dt>
+                <dd id="accountEmail">voce@exemplo.com</dd>
+              </div>
+              <div>
+                <dt>Plano</dt>
+                <dd>Acesso Essencial</dd>
+              </div>
+            </dl>
+            <button class="secondary-button" id="logoutButton">Sair da conta</button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button class="bottom-nav__item active" data-target="home">
+          <span>⌂</span>
+          <small>Início</small>
+        </button>
+        <button class="bottom-nav__item" data-target="faq">
+          <span>؟</span>
+          <small>Dúvidas</small>
+        </button>
+        <button class="bottom-nav__item" data-target="account">
+          <span>◉</span>
+          <small>Conta</small>
+        </button>
+      </nav>
+
+      <div class="modal hidden" id="giftPopup" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+        <div class="modal__backdrop" data-close-modal></div>
+        <div class="modal__card">
+          <button class="modal__close" aria-label="Fechar presente" data-close-modal>×</button>
+          <span class="eyebrow">Presente desbloqueado</span>
+          <h2 id="giftTitle">Você ganhou um checklist extra de organização.</h2>
+          <p>
+            Baixe agora um material bônus com passos rápidos para aplicar o
+            protocolo na rotina da semana.
+          </p>
+          <a
+            class="primary-button primary-button--block"
+            href="https://drive.google.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Baixar presente
+          </a>
+        </div>
+      </div>
+
+      <div class="modal hidden" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+        <div class="modal__backdrop" data-close-logout></div>
+        <div class="modal__card">
+          <h2 id="logoutTitle">Deseja sair da conta?</h2>
+          <p>Você poderá entrar novamente a qualquer momento com seu e-mail e senha.</p>
+          <div class="modal__actions">
+            <button class="ghost-button" data-close-logout>Cancelar</button>
+            <button class="secondary-button" id="confirmLogout">Confirmar saída</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./assets/js/member-data.js"></script>
+    <script src="./assets/js/member-area.js"></script>
+  </body>
+</html>
